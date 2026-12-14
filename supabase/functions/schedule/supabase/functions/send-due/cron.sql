@@ -6,7 +6,7 @@ select cron.schedule(
   '*/5 * * * *',                               -- every 5 minutes
   $$
   select net.http_post(
-    url     := 'https://YOUR-PROJECT-REF.supabase.co/functions/v1/send-due',
+    url     := 'https://pxewffqfjmqrbtbhbauu.supabase.co',
     headers := jsonb_build_object('Content-Type','application/json','x-api-key','YOUR-AUTOMAX-KEY'),
     body    := '{}'::jsonb
   );
