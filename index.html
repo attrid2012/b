@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apex: Automate Your Work</title>
+<meta name="claude:search" content="Apex helps people automate repetitive work. The page explains a simple four-step method for automating any task. Each of 10 fields has a page with working tasks, reminders, clients, payments, invoices, appointments, sales, inventory, employees, documents, reports, messages, support, approvals and an AI assistant. Pricing: a free trial with 2 days of access and a Premium plan at 3,999 rupees per month with 30 days of access. Has log in and create account buttons. Dark purple design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12062b;--bg2:#1c0a40;--panel:rgba(255,255,255,.06);--line:rgba(190,150,255,.22);--text:#f4eeff;--muted:#b9a8dd;--accent:#8b3dff;--pink:#e879f9;--soft:#f3d9ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.55;background:radial-gradient(1000px 500px at 90% -10%,#4a1f80,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg) 40%,#0c031c);background-attachment:fixed;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 72px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{font-size:1.4rem;font-weight:800;letter-spacing:-.03em}
+.brand i{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .auth{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.hi{color:var(--muted);font-size:.92rem}
+.abtn{font:inherit;font-weight:600;font-size:.92rem;border-radius:10px;padding:8px 14px;cursor:pointer;color:var(--soft);background:transparent;border:1px solid var(--line)}
+.abtn.p{color:#fff;border:0;background:linear-gradient(135deg,var(--accent),var(--pink))}
+.abtn:focus-visible,.x:focus-visible,.lnk:focus-visible,.btn:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+h1{font-size:clamp(2.2rem,6.5vw,4rem);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:26px 0 14px}
+h1 span{background:linear-gradient(90deg,var(--accent),var(--pink),var(--soft));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.4rem;letter-spacing:-.02em;margin:44px 0 6px;font-weight:800}
+.lead{color:var(--muted);max-width:60ch;font-size:1.08rem;margin:0}
+.sub{color:var(--muted);margin:0 0 16px;max-width:62ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--pink));font-weight:800;font-size:.8rem;margin-bottom:6px}
+.steps b{display:block}.steps span{color:var(--muted);font-size:.9rem}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.tool b{display:block}.tool span{color:var(--muted);font-size:.9rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.field{font:inherit;color:var(--text);text-align:left;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer}
+.field .ic{font-size:1.4rem}
+.field[aria-pressed=true]{border-color:var(--pink);background:rgba(139,61,255,.2)}
+.field:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.picked{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.picked ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+.picked p{margin:0;color:var(--muted)}
+.field{text-decoration:none}
+.ph{font-size:clamp(2rem,5vw,3rem);margin-top:22px}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.it{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.it b{display:block}.it p{margin:4px 0 8px;color:var(--muted);font-size:.93rem}.it span{font-size:.82rem;color:var(--soft)}
+.steps.wk{grid-template-columns:repeat(3,1fr)}
+@media (max-width:640px){.steps.wk{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 14px}
+.tab{font:inherit;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.tab[aria-selected=true]{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--accent),var(--pink))}
+.tab:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin-bottom:10px}
+.fld select{width:100%;font:inherit;color:var(--text);background:rgba(10,2,28,.6);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fld input,.fld select{font-size:1rem}
+.panel .fld{margin-bottom:0}
+.btn.s{width:auto}
+.li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.tx{flex:1;min-width:160px}.tx b{display:block}.tx span{color:var(--muted);font-size:.88rem}
+.dn .tx b{text-decoration:line-through;opacity:.6}
+.li input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+a.abtn{text-decoration:none;display:inline-block}
+.tg{font-size:.78rem;font-weight:600;border:1px solid var(--muted);color:var(--muted);border-radius:999px;padding:2px 10px}
+.tg.ok{color:#6ee7a8;border-color:#6ee7a8}.tg.bad{color:#fb7185;border-color:#fb7185}
+.tot{font-weight:600;margin:4px 0 0}
+.empty{color:var(--muted);text-align:center;padding:18px 8px;margin:0}
+.fb{max-width:560px}
+.fld textarea{width:100%;font:inherit;font-size:1rem;color:var(--text);background:rgba(10,2,28,.6);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+.fld textarea:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+a.btn{display:inline-block;text-decoration:none;text-align:center}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.plan.feat{border-color:var(--pink);background:rgba(139,61,255,.16)}
+.pn{font-size:1.05rem}
+.price{font-size:2rem;font-weight:800;letter-spacing:-.03em;margin:4px 0}
+.price small{font-size:.9rem;font-weight:500;color:var(--muted);letter-spacing:0}
+.pl{margin:0 0 8px;color:var(--muted)}
+.plan ul{margin:0 0 16px;padding-left:20px;color:var(--text);flex:1}
+.plan li{margin:4px 0}
+.plan .btn{width:100%}
+.btn:disabled{opacity:.6;cursor:default}
+.lock{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:22px}
+.lock>p{color:var(--muted);margin:4px 0 14px}
+.bdg{font-size:.78rem;font-weight:600;border:1px solid var(--muted);color:var(--muted);border-radius:999px;padding:3px 10px}
+.bdg.on{color:#6ee7a8;border-color:#6ee7a8}.bdg.off{color:#fb7185;border-color:#fb7185}
+.mst{margin:0 0 14px;padding-left:20px;color:var(--muted)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.sum div{background:rgba(10,2,28,.5);border-radius:12px;padding:10px 12px}
+.sum b{display:block;font-size:1.15rem}.sum small{color:var(--muted)}
+.stsel,.mini2{font:inherit;font-size:.85rem;color:var(--text);background:rgba(10,2,28,.6);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.mini2{width:118px}
+a.lk{display:block;font-weight:600;color:var(--soft)}
+.blk{margin-bottom:14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.hint{color:var(--muted);margin:2px 0 10px;font-size:.92rem}
+.h3{font-size:1.05rem;margin:18px 0 8px}
+.ans{white-space:pre-wrap;background:rgba(10,2,28,.5);border-radius:12px;padding:12px;margin-top:10px;color:var(--text)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tab{padding:7px 13px;font-size:.92rem}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0 4px}
+.cc{background:linear-gradient(160deg,rgba(139,61,255,.2),rgba(10,2,28,.55));border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 8px 30px rgba(10,2,28,.35)}
+.cc.wide{grid-column:1/-1}
+.cc>b{display:block;margin-bottom:8px;font-size:.95rem}
+.cc svg{width:100%;height:auto;display:block}
+.cc svg.sm{max-width:160px;margin:0 auto}
+.cc .hint{margin:8px 0 0}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:.82rem;color:var(--muted)}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.tx b,.tx span{white-space:pre-wrap;overflow-wrap:anywhere}
+.fld textarea{min-height:42px;overflow:hidden}
+.ov{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,2,22,.75);backdrop-filter:blur(4px)}
+.ov[hidden]{display:none}
+.mbox{position:relative;width:100%;max-width:400px;background:#1c0a40;border:1px solid var(--line);border-radius:20px;padding:24px}
+.x{position:absolute;top:10px;right:12px;font:inherit;font-size:1.6rem;line-height:1;color:var(--muted);background:none;border:0;cursor:pointer}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+.fld input{width:100%;font:inherit;color:var(--text);background:rgba(10,2,28,.6);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fld input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.err{color:#fb7185;font-size:.9rem;margin:0 0 10px;min-height:1.2em}
+.btn{font:inherit;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--accent),var(--pink));border:0;border-radius:10px;padding:10px 16px;cursor:pointer;width:100%}
+.sw{color:var(--muted);font-size:.92rem;margin:14px 0 0;text-align:center}
+.lnk{font:inherit;color:var(--pink);background:none;border:0;cursor:pointer;padding:0;text-decoration:underline}
+.mnote{color:var(--muted);font-size:.8rem;text-align:center;margin:10px 0 0}
+@media (max-width:780px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b3dff"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg)"/><path d="M14 22 24 12 34 22" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 30 24 20 34 30" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 38 24 28 34 38" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b>Ap<i>ex</i></b>
+    <div class="auth" id="auth"></div>
+  </div>
+  <div id="home">
+  <h1>Stop repeating yourself.<br><span>Automate it.</span></h1>
+  <p class="lead">Apex helps you hand your repetitive work to free tools, so replies, bookings, reminders and reports run on their own.</p>
+
+  <h2>Select your field</h2>
+  <p class="sub">Choose the one closest to your work.</p>
+  <div class="fields" id="fields"></div>
+
+  <h2>How automation works</h2>
+  <p class="sub">The same four steps work for any task, in any business.</p>
+  <ol class="steps">
+    <li><b>List</b><span>Write down what you repeat every week.</span></li>
+    <li><b>Pick one</b><span>Start with the task that costs the most time.</span></li>
+    <li><b>Build it</b><span>Use a ready tool. No coding needed.</span></li>
+    <li><b>Check, then add</b><span>Watch it for a week, then automate the next task.</span></li>
+  </ol>
+
+  <h2>Plans</h2>
+  <p class="sub">Start free for 2 days. Upgrade to Premium when you are ready.</p>
+  <div id="plans"></div>
+
+  <h2>Send feedback</h2>
+  <p class="sub">Have a suggestion or found a problem? Tell me and it reaches me directly.</p>
+  <div class="fb">
+    <div class="fld"><label>Your name (optional)<input id="fb-n" autocomplete="name"></label></div>
+    <div class="fld"><label>Your suggestion<textarea id="fb-m" rows="4"></textarea></label></div>
+    <p class="err" id="fb-e" role="alert"></p>
+    <a class="btn s" id="fb-send" href="mailto:attrid2012@gmail.com">Send feedback</a>
+    <p class="mnote" style="text-align:left">This opens your email app with your message ready to send to attrid2012@gmail.com.</p>
+  </div>
+  </div>
+  <div id="page" hidden></div>
+</main>
+<div class="ov" id="ov" hidden><div class="mbox" id="mbox" role="dialog" aria-modal="true" aria-label="Account"></div></div>
+<script>
+const $=s=>document.querySelector(s);
+function h(t,p,...c){const e=document.createElement(t);for(const k in p||{}){if(k==='on'){for(const v in p.on)e.addEventListener(v,p.on[v])}else if(k==='class')e.className=p[k];else if(k in e)e[k]=p[k];else e.setAttribute(k,p[k])}c.flat().forEach(x=>{if(x!=null)e.append(x)});return e}
+const UK='automax.users',SK='automax.session';
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+let me=null,lastFocus=null;
+const b64=u=>btoa(String.fromCharCode(...u));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function hashPw(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:100000,hash:'SHA-256'},k,256)))}
+const mk=(t,c,fn)=>h('button',{class:'abtn '+c,type:'button',on:{click:fn}},t);
+function drawAuth(){const a=$('#auth');a.textContent='';const u=me&&(ld(UK)||{})[me];
+  if(u)a.append(h('span',{class:'hi'},'Hi, '+u.name),badge(),mk('Log out','',()=>{me=null;try{localStorage.removeItem(SK)}catch(e){}drawAuth();route()}));
+  else a.append(mk('Log in','',()=>openAuth('login')),mk('Create account','p',()=>openAuth('signup')));
+  drawPlans()}
+function closeAuth(){$('#ov').hidden=true;try{lastFocus&&lastFocus.focus()}catch(e){}}
+function openAuth(mode){
+  if($('#ov').hidden)lastFocus=document.activeElement;
+  const box=$('#mbox');box.textContent='';
+  const name=h('input',{id:'a-name',autocomplete:'name'}),em=h('input',{id:'a-em',type:'email',autocomplete:'email'}),pw=h('input',{id:'a-pw',type:'password',autocomplete:mode==='login'?'current-password':'new-password'});
+  const f=(l,el)=>h('div',{class:'fld'},h('label',{htmlFor:el.id},l),el);
+  const err=h('p',{class:'err',role:'alert'});
+  const go=h('button',{class:'btn',type:'button'},mode==='login'?'Log in':'Create account');
+  const submit=async()=>{
+    const e=em.value.trim().toLowerCase();err.textContent='';
+    if(mode==='signup'&&!name.value.trim()){err.textContent='Enter your name.';return}
+    if(!/^\S+@\S+\.\S+$/.test(e)){err.textContent='Enter a valid email address.';return}
+    if(pw.value.length<6){err.textContent='Use a password with at least 6 characters.';return}
+    const U=ld(UK)||{};
+    try{
+      if(mode==='signup'){
+        if(U[e]){err.textContent='An account with this email already exists. Log in instead.';return}
+        const salt=crypto.getRandomValues(new Uint8Array(16));
+        U[e]={name:name.value.trim(),salt:b64(salt),hash:await hashPw(pw.value,salt)};
+        if(!sv(UK,U)){err.textContent='Could not save the account in this browser.';return}
+      }else{
+        const u=U[e];
+        if(!u||await hashPw(pw.value,unb64(u.salt))!==u.hash){err.textContent='Email or password is incorrect.';return}
+      }
+      me=e;try{localStorage.setItem(SK,e)}catch(x){}
+      closeAuth();drawAuth();route();afterAuth();
+    }catch(x){err.textContent='Something went wrong. Please try again.'}
+  };
+  go.addEventListener('click',submit);
+  [name,em,pw].forEach(i=>i.addEventListener('keydown',ev=>{if(ev.key==='Enter')submit()}));
+  box.append(h('button',{class:'x',type:'button','aria-label':'Close',on:{click:closeAuth}},'×'),
+    h('h2',{style:'margin-top:0'},mode==='login'?'Welcome back':'Create your account'),
+    mode==='signup'?f('Your name',name):null,f('Email',em),f('Password'+(mode==='signup'?' (6 or more characters)':''),pw),err,go,
+    h('p',{class:'sw'},mode==='login'?'New to Apex? ':'Already have an account? ',h('button',{class:'lnk',type:'button',on:{click:()=>openAuth(mode==='login'?'signup':'login')}},mode==='login'?'Create account':'Log in')),
+    h('p',{class:'mnote'},'Accounts are saved on this device only.'));
+  $('#ov').hidden=false;(mode==='signup'?name:em).focus();
+}
+const FIELDS=[
+['education','Education and coaching','Classes run on time and fees arrive on time, without you sending every message.',[
+ ['Enrolment and payment','A sign-up form saves each student to a sheet and sends a payment link. Access opens once the fee is paid.','Google Forms, Sheets, Razorpay'],
+ ['Class reminders','A message with the class link goes out 24 hours and 1 hour before every session.','Google Calendar, WhatsApp Business'],
+ ['Fee reminders','Parents get a reminder 7 days before, 2 days before and on the due date, with the payment link.','Razorpay, Sheets'],
+ ['Progress reports','On the 1st of the month, attendance and scores become a short message for each parent.','Sheets, WhatsApp Business']]],
+['retail','Retail shops','Answer customers fast and bring buyers back without typing the same message twice.',[
+ ['Quick replies','Saved answers for price, timing, delivery and stock questions.','WhatsApp Business'],
+ ['Offer messages','Past customers get your weekly offer in one broadcast.','WhatsApp Business broadcast lists'],
+ ['Stock alerts','A sheet flags any item below your set quantity and emails you.','Google Sheets'],
+ ['Follow-ups','Two days after a purchase, customers get a thank-you and a request for feedback.','Make, WhatsApp Business']]],
+['salons','Salons and wellness','Fewer empty slots and no more back-and-forth about timings.',[
+ ['Online booking','Customers pick a free slot on a booking link that fills your calendar.','Google Calendar appointment schedules'],
+ ['Appointment reminders','A reminder goes out the day before and two hours before.','Google Calendar, WhatsApp Business'],
+ ['Rebooking messages','Four weeks after a visit, the customer gets a nudge to book again.','Sheets, Make'],
+ ['Review requests','A day after the visit, a message asks for a Google review with your link.','Google Business Profile, WhatsApp Business']]],
+['clinics','Clinics and healthcare','Fewer missed appointments and less phone time for your front desk. Keep patient details private and share only what is needed.',[
+ ['Booking and reminders','Patients book a slot online and get reminders before the visit.','Google Calendar, WhatsApp Business'],
+ ['Follow-up messages','A check-in message goes out after a visit or procedure.','Sheets, WhatsApp Business'],
+ ['Automatic greeting','Timings, address and fees are sent automatically to new messages.','WhatsApp Business'],
+ ['Daily schedule','Staff receive the day’s appointment list every morning.','Google Calendar, email']]],
+['restaurants','Restaurants and cafés','Fill tables and keep regulars coming back.',[
+ ['Table bookings','A booking form confirms the table and adds it to your calendar.','Google Forms, Google Calendar'],
+ ['Order confirmations','Each order gets an instant confirmation with the waiting time.','WhatsApp Business'],
+ ['Offers for regulars','Customers who ordered before get a weekly offer.','Sheets, WhatsApp broadcast lists'],
+ ['Review requests','After a meal, guests get a message with your review link.','Google Business Profile']]],
+['real-estate','Real estate','Never lose an enquiry because you forgot to call back.',[
+ ['Enquiry capture','Every enquiry from ads, calls or forms lands in one sheet.','Google Forms, Sheets, Make'],
+ ['Site-visit scheduling','Buyers choose a visit slot and both sides get reminders.','Google Calendar, WhatsApp Business'],
+ ['Follow-up messages','Buyers who go quiet get a message after 2 days and after 7 days.','Make, WhatsApp Business'],
+ ['Listing updates','When a new property matches, interested buyers are messaged.','Sheets, Make']]],
+['ecommerce','E-commerce','Keep buyers informed and recover sales without manual work.',[
+ ['Order updates','Customers get a message when an order is confirmed, shipped and delivered.','Shopify or WooCommerce, WhatsApp Business'],
+ ['Abandoned carts','A reminder goes to shoppers who left items behind.','Shopify, Mailchimp'],
+ ['Review requests','A few days after delivery, buyers are asked for a review.','Make, email'],
+ ['Stock sheet','Every sale updates one stock sheet.','Sheets, Make']]],
+['freelancers','Freelancers','Spend your time on client work, not on admin.',[
+ ['Client onboarding','A form collects project details and sends a welcome email.','Google Forms, Gmail'],
+ ['Invoices with payment links','An invoice with a payment link is created when a project is done.','Razorpay, Sheets'],
+ ['Payment reminders','Reminders go out before and after the due date.','Razorpay'],
+ ['Weekly update','A short update email goes to every client on Friday.','Gmail scheduled send, Sheets']]],
+['marketing','Social media and marketing','Post on time, answer leads fast and report without spreadsheets full of copy-paste.',[
+ ['Scheduled posts','Plan a month of posts in one sitting and schedule them.','Meta Business Suite, Canva'],
+ ['Lead capture','Leads from ads and forms go straight to a sheet and get an instant reply.','Meta Lead Ads, Sheets'],
+ ['Monthly client reports','Numbers collect in a sheet that builds the report for you.','Sheets, Looker Studio'],
+ ['Reply templates','Saved replies for common comments and messages.','Meta Business Suite']]],
+['accounting','Accounting and finance','Get paid on time and stop chasing documents.',[
+ ['Invoice and payment reminders','Reminders go out before and after each due date.','Razorpay, Sheets'],
+ ['Expense entry','Receipts sent to one email address are logged in a sheet.','Make, Sheets'],
+ ['Monthly summaries','A sheet totals income and spending and emails you the summary.','Google Sheets'],
+ ['Document collection','Clients get a checklist form and a reminder for anything missing.','Google Forms, Gmail']]]
+];
+function drawHome(){
+  const g=$('#fields');g.textContent='';
+  FIELDS.forEach(f=>g.append(h('a',{class:'field',href:'#'+f[0]},h('b',null,f[1]))));
+}
+let tab='tasks',cur='';
+const CL={education:'Students',retail:'Customers',salons:'Clients',clinics:'Patients',restaurants:'Guests','real-estate':'Buyers',ecommerce:'Customers',freelancers:'Clients',marketing:'Clients',accounting:'Clients'};
+const dk=slug=>'automax.d.'+(me||'guest')+'.'+slug;
+const loadD=slug=>{const d=ld(dk(slug))||{};['tasks','rem','cli','pay','auto','roles','wlog','inv','apt','sal','stk','emp','doc','sup','apr'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});if(!d.fl||typeof d.fl!=='object')d.fl={};if(!d.as)d.as='Owner';return d};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const phn=x=>{const d=String(x||'').replace(/\D/g,'');return d.length===10?'91'+d:d};
+const wal=(phone,msg)=>'https://wa.me/'+phn(phone)+'?text='+encodeURIComponent(msg);
+const dd=iso=>Math.round((new Date(iso.slice(0,10)+'T00:00:00')-new Date(new Date().setHours(0,0,0,0)))/864e5);
+const pad=n=>String(n).padStart(2,'0');
+const fd=d=>pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear();
+const fmt=iso=>{const a=iso.slice(0,10).split('-');return a[2]+'/'+a[1]+'/'+a[0]};
+const t12=t=>{const a=String(t).split(':').map(Number),H=a[0]||0,M=a[1]||0;return (H%12||12)+':'+pad(M)+' '+(H<12?'AM':'PM')};
+const tmS=t=>t?', '+t12(t):'';
+const nowHM=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const toISO=v=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(v).trim());if(!m)return '';const d=new Date(+m[3],+m[2]-1,+m[1]);return d.getFullYear()===+m[3]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[1]?m[3]+'-'+m[2]+'-'+m[1]:''};
+function dIn(){const i=h('input',{placeholder:'dd/mm/yyyy',inputMode:'numeric',maxLength:10,autocomplete:'off'});
+  i.addEventListener('input',()=>{let v=i.value.replace(/\D/g,'').slice(0,8);if(v.length>4)v=v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4);else if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);i.value=v});return i}
+const fld=(l,el)=>h('div',{class:'fld'},h('label',null,l,el));
+function ta(ph,val){const e=h('textarea',{rows:1,placeholder:ph||''});const g=()=>{e.style.height='auto';e.style.height=e.scrollHeight+'px'};e.addEventListener('input',g);if(val){e.value=val;setTimeout(g,0)}return e}
+const empty=t=>h('p',{class:'empty'},t);
+const delBtn=fn=>h('button',{class:'abtn',type:'button',on:{click:fn}},'Delete');
+const wbtn=(txt,href)=>h('a',{class:'abtn',href,target:'_blank',rel:'noopener noreferrer'},txt);
+function vTasks(m,D,save,redo){
+  const t=ta('What needs to be done?'),d=dIn(),tt=h('input',{type:'time'}),er=h('p',{class:'err',role:'alert'});
+  const add=()=>{if(!t.value.trim()){er.textContent='Enter the task first.';return}if(d.value.trim()&&!toISO(d.value)){er.textContent='Enter the date as dd/mm/yyyy.';return}D.tasks.unshift({id:uid(),t:t.value.trim(),d:toISO(d.value),tm:d.value.trim()?tt.value:'',x:false});save();redo()};
+  t.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();add()}});
+  m.append(h('div',{class:'row'},fld('New task',t),fld('Due date (dd/mm/yyyy, optional)',d),fld('Time (optional)',tt),h('button',{class:'btn s',type:'button',on:{click:add}},'Add task')),er);
+  const L=[...D.tasks].sort((a,b)=>a.x-b.x);
+  if(!L.length)m.append(empty('No tasks yet. Add your first one above.'));
+  L.forEach(x=>m.append(h('div',{class:'li'+(x.x?' dn':'')},h('input',{type:'checkbox',checked:x.x,'aria-label':'Done: '+x.t,on:{change:e=>{x.x=e.target.checked;save();redo()}}}),h('div',{class:'tx'},h('b',null,x.t),x.d?h('span',null,'Due '+fmt(x.d)+tmS(x.tm)):null),delBtn(()=>{D.tasks=D.tasks.filter(y=>y.id!==x.id);save();redo()}))));
+}
+function vRem(m,D,save,redo,cl){
+  const t=ta('e.g. Call about the fee'),at=dIn(),tt=h('input',{type:'time'}),c=h('select',null,h('option',{value:''},'None'),D.cli.map(x=>h('option',{value:x.id},x.n))),er=h('p',{class:'err',role:'alert'});
+  const add=()=>{if(!t.value.trim()||!toISO(at.value)){er.textContent='Enter the reminder and a date as dd/mm/yyyy.';return}D.rem.push({id:uid(),t:t.value.trim(),at:toISO(at.value),tm:tt.value,c:c.value,x:false});save();redo()};
+  m.append(h('div',{class:'row'},fld('Reminder',t),fld('Date (dd/mm/yyyy)',at),fld('Time (optional)',tt),fld('For ('+cl.toLowerCase()+')',c),h('button',{class:'btn s',type:'button',on:{click:add}},'Add reminder')),er);
+  const L=[...D.rem].sort((a,b)=>a.x-b.x||(a.at+(a.tm||'')).localeCompare(b.at+(b.tm||'')));
+  if(!L.length)m.append(empty('No reminders yet. Add one above.'));
+  L.forEach(x=>{const k=D.cli.find(y=>y.id===x.c),late=!x.x&&(dd(x.at)<0||(dd(x.at)===0&&!!x.tm&&x.tm<nowHM()));
+    m.append(h('div',{class:'li'+(x.x?' dn':'')},h('div',{class:'tx'},h('b',null,x.t),h('span',null,fmt(x.at)+tmS(x.tm)+(k?' · '+k.n:''))),
+      h('span',{class:'tg '+(x.x?'ok':late?'bad':'')},x.x?'Done':late?'Overdue':'Upcoming'),
+      k&&k.p?wbtn('Send','' +wal(k.p,'Hello '+k.n+', a reminder for '+fmt(x.at)+tmS(x.tm)+': '+x.t)):null,
+      x.x?null:h('button',{class:'abtn',type:'button',on:{click:()=>{x.x=true;save();redo()}}},'Done'),
+      delBtn(()=>{D.rem=D.rem.filter(y=>y.id!==x.id);save();redo()})))});
+}
+let editC='';
+function vCli(m,D,save,redo,cl){
+  const one=cl.replace(/s$/,'').toLowerCase();
+  const n=h('input',{placeholder:'Name'}),ph2=h('input',{placeholder:'10-digit mobile',inputMode:'tel'}),no=ta('Optional note'),em=h('input',{placeholder:'Optional email',type:'email'}),er=h('p',{class:'err',role:'alert'});
+  const add=()=>{if(!n.value.trim()){er.textContent='Enter the '+one+'’s name.';return}D.cli.push({id:uid(),n:n.value.trim(),p:ph2.value.trim(),e:em.value.trim(),o:no.value.trim()});save();redo()};
+  m.append(h('div',{class:'row'},fld('Name',n),fld('Phone',ph2),fld('Email',em),fld('Note',no),h('button',{class:'btn s',type:'button',on:{click:add}},'Add '+one)),er);
+  if(!D.cli.length)m.append(empty('No '+cl.toLowerCase()+' yet. Add the first one above.'));
+  D.cli.forEach(x=>{
+    if(editC===x.id){
+      const en=h('input',{value:x.n}),ep=h('input',{value:x.p||'',inputMode:'tel'}),ee=h('input',{value:x.e||'',type:'email'}),eo=ta('',x.o||''),e2=h('p',{class:'err',role:'alert'});
+      const ok=()=>{if(!en.value.trim()){e2.textContent='The name cannot be empty.';return}x.n=en.value.trim();x.p=ep.value.trim();x.e=ee.value.trim();x.o=eo.value.trim();D.pay.forEach(y=>{if(y.c===x.id)y.n=x.n});editC='';save();redo()};
+      m.append(h('div',{class:'li'},h('div',{class:'row',style:'flex:1 1 100%;margin:0'},fld('Name',en),fld('Phone',ep),fld('Email',ee),fld('Note',eo)),h('button',{class:'btn s',type:'button',on:{click:ok}},'Save'),h('button',{class:'abtn',type:'button',on:{click:()=>{editC='';redo()}}},'Cancel'),e2));
+      return}
+    m.append(h('div',{class:'li'},h('div',{class:'tx'},h('b',null,x.n),h('span',null,[x.p,x.e,x.o].filter(Boolean).join(' · ')||'No details')),
+      x.p?wbtn('WhatsApp',wal(x.p,'Hello '+x.n+',')):null,
+      x.p?wbtn('Text','sms:+'+phn(x.p)+'?body='+encodeURIComponent('Hello '+x.n+',')):null,
+      h('button',{class:'abtn',type:'button',on:{click:()=>{editC=x.id;redo()}}},'Edit'),
+      delBtn(()=>{D.cli=D.cli.filter(y=>y.id!==x.id);save();redo()})))});
+}
+
+function vPay(m,D,save,redo,cl){
+  if(!D.cli.length){m.append(empty('Add a '+cl.replace(/s$/,'').toLowerCase()+' first, then record what they owe.'));return}
+  const c=h('select',null,D.cli.map(x=>h('option',{value:x.id},x.n))),a=h('input',{type:'number',min:0,placeholder:'1500'}),d=dIn(),er=h('p',{class:'err',role:'alert'});
+  const add=()=>{if(!(+a.value>0)||!toISO(d.value)){er.textContent='Enter an amount and a due date as dd/mm/yyyy.';return}const k=D.cli.find(y=>y.id===c.value);D.pay.push({id:uid(),c:k.id,n:k.n,a:+a.value,d:toISO(d.value),x:false});save();redo()};
+  const owe=D.pay.filter(x=>!x.x).reduce((s2,x)=>s2+x.a,0);
+  m.append(h('div',{class:'row'},fld(cl.replace(/s$/,''),c),fld('Amount (₹)',a),fld('Due date (dd/mm/yyyy)',d),h('button',{class:'btn s',type:'button',on:{click:add}},'Add payment')),er,h('p',{class:'tot'},'To collect: '+inr(owe)));
+  if(!D.pay.length)m.append(empty('No payments yet. Add one above.'));
+  [...D.pay].sort((x,y)=>x.x-y.x||x.d.localeCompare(y.d)).forEach(x=>{const n=dd(x.d),w=n<0?'overdue by '+(-n)+(n===-1?' day':' days'):n===0?'due today':'due in '+n+(n===1?' day':' days'),k=D.cli.find(y=>y.id===x.c);
+    m.append(h('div',{class:'li'+(x.x?' dn':'')},h('div',{class:'tx'},h('b',null,x.n+' · '+inr(x.a)),h('span',null,'Due '+fmt(x.d))),
+      h('span',{class:'tg '+(x.x?'ok':n<0?'bad':'')},x.x?'Paid':w),
+      !x.x&&k&&k.p?wbtn('Remind',wal(k.p,'Hello '+x.n+', a gentle reminder that '+inr(x.a)+' is '+w+'. Thank you!')):null,
+      x.x?null:h('button',{class:'abtn',type:'button',on:{click:()=>{x.x=true;save();redo()}}},'Mark paid'),
+      delBtn(()=>{D.pay=D.pay.filter(y=>y.id!==x.id);save();redo()})))});
+}
+const isoD=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const todayISO=()=>isoD(new Date());
+const tsOf=x=>parseInt(String(x.id).slice(0,-3),36)||0;
+const sm=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+const phOf=(D,id)=>{const k=D.cli.find(y=>y.id===id);return k?k.p:''};
+const invAmt=x=>x.q*x.r*(1+(x.tx||0)/100);
+const ROLES=['Owner','Manager','Staff'];
+const D2=x=>x.dt?fmt(x.dt):'';
+const MODS=[
+{id:'tasks',name:'Tasks',v:vTasks},{id:'rem',name:'Reminders',v:vRem},{id:'cli',name:null,v:vCli},{id:'pay',name:'Payments',v:vPay},
+{id:'inv',name:'Invoices',one:'invoice',f:[['c','Client','c'],['d','Description','x'],['q','Qty','n'],['r','Rate (₹)','n'],['tx','Tax %','n'],['dt','Date (dd/mm/yyyy)','d']],req:['d','q','r'],st:['Draft','Sent','Paid','Overdue'],amt:invAmt,
+ line:(x,D,cn)=>[x.d,[cn(x.c),D2(x),x.q+' × '+inr(x.r)+(x.tx?' + '+x.tx+'% tax':'')].filter(Boolean).join(' · ')],
+ sum:L=>[['Billed',inr(sm(L,invAmt))],['Paid',inr(sm(L.filter(x=>x.st==='Paid'),invAmt))],['Outstanding',inr(sm(L.filter(x=>x.st!=='Paid'),invAmt))]],
+ wa:(x,D,cn)=>x.st==='Paid'?null:[phOf(D,x.c),'Hello '+cn(x.c)+', invoice for '+x.d+': '+inr(invAmt(x))+' ('+x.st.toLowerCase()+'). Thank you!','Send']},
+{id:'apt',name:'Appointments',one:'appointment',f:[['c','Client','c'],['t','Title','t'],['dt','Date (dd/mm/yyyy)','d'],['tm','Time (optional)','tm'],['n','Slot or note','x']],req:['t','dt'],st:['Booked','Rescheduled','Completed','Cancelled'],
+ line:(x,D,cn)=>[x.t,[fmt(x.dt)+tmS(x.tm),cn(x.c),x.n].filter(Boolean).join(' · ')],
+ extra:(x,D,save,redo)=>{if(x.st==='Completed'||x.st==='Cancelled')return[];const i=dIn();i.className='mini2';i.setAttribute('aria-label','New date');return[i,h('button',{class:'abtn',type:'button',on:{click:()=>{const v=toISO(i.value);if(!v){i.focus();return}x.dt=v;x.st='Rescheduled';save();redo()}}},'Reschedule')]},
+ wa:(x,D,cn)=>x.st==='Completed'||x.st==='Cancelled'?null:[phOf(D,x.c),'Hello '+cn(x.c)+', a reminder about your appointment “'+x.t+'” on '+fmt(x.dt)+tmS(x.tm)+'.','Remind'],
+ sum:L=>[['Upcoming',L.filter(x=>(x.st==='Booked'||x.st==='Rescheduled')&&dd(x.dt)>=0).length],['Completed',L.filter(x=>x.st==='Completed').length],['Cancelled',L.filter(x=>x.st==='Cancelled').length]]},
+{id:'sal',name:'Sales',one:'deal',f:[['c','Client','c'],['t','Deal','t'],['v','Value (₹)','n']],req:['t','v'],st:['Lead','Contacted','Proposal','Won','Lost'],amt:x=>x.v,
+ line:(x,D,cn)=>[x.t,cn(x.c)||'No client'],
+ sum:L=>{const w=L.filter(x=>x.st==='Won'),l=L.filter(x=>x.st==='Lost');return[['Open pipeline',inr(sm(L.filter(x=>x.st!=='Won'&&x.st!=='Lost'),x=>x.v))],['Revenue (won)',inr(sm(w,x=>x.v))],['Win rate',w.length+l.length?Math.round(100*w.length/(w.length+l.length))+'%':'–']]}},
+{id:'stk',name:'Inventory',one:'product',f:[['p','Product','t'],['sk','SKU','t'],['q','Quantity','n'],['mn','Low-stock level','n'],['pr','Price (₹)','n']],req:['p'],
+ line:x=>[x.p,[x.sk,x.q+' in stock',inr(x.pr)+' each'].filter(Boolean).join(' · ')],
+ extra:(x,D,save,redo)=>{const b=(t,d)=>h('button',{class:'abtn',type:'button','aria-label':(d>0?'Add one to ':'Remove one from ')+x.p,on:{click:()=>{x.q=Math.max(0,x.q+d);save();redo()}}},t);const low=x.q<=x.mn;return[h('span',{class:'tg '+(low?'bad':'ok')},low?'Low stock':'In stock'),b('−1',-1),b('+1',1)]},
+ sum:L=>[['Products',L.length],['Low stock',L.filter(x=>x.q<=x.mn).length],['Stock value',inr(sm(L,x=>x.q*x.pr))]]},
+{id:'emp',name:'Employees',one:'employee',f:[['n','Name','t'],['rl','Role','t'],['rs','Responsibilities','x'],['ph','Phone','t']],req:['n'],
+ line:x=>[x.n,[x.rl,x.rs,x.ph].filter(Boolean).join(' · ')||'No role set'],
+ extra:(x,D,save,redo)=>{x.at=x.at||[];const t=todayISO(),here=x.at.includes(t),mo=x.at.filter(d=>d.slice(0,7)===t.slice(0,7)).length;
+  const pf=h('select',{class:'stsel','aria-label':'Performance rating for '+x.n},[0,1,2,3,4,5].map(n=>h('option',{value:n,selected:(x.pf||0)===n},n?'Rating '+n+'/5':'No rating')));
+  pf.addEventListener('change',()=>{x.pf=+pf.value;save();redo()});
+  return[h('span',{class:'tg'},mo+' days this month'),here?h('span',{class:'tg ok'},'Present today'):h('button',{class:'abtn',type:'button',on:{click:()=>{x.at.push(t);save();redo()}}},'Mark present'),pf]},
+ sum:L=>{const r=L.filter(x=>x.pf);return[['Staff',L.length],['Present today',L.filter(x=>(x.at||[]).includes(todayISO())).length],['Average rating',r.length?(sm(r,x=>x.pf)/r.length).toFixed(1)+'/5':'–']]}},
+{id:'doc',name:'Documents',one:'document',f:[['t','Title','t'],['ty','Type','s',['Contract','Invoice','Report','Other']],['c','Client','c'],['u','Link (https://…)','u'],['dt','Date (dd/mm/yyyy)','d']],req:['t'],link:'u',
+ line:(x,D,cn)=>[x.t,[x.ty,cn(x.c),D2(x)].filter(Boolean).join(' · ')],
+ sum:L=>['Contract','Invoice','Report','Other'].map(t=>[t,L.filter(x=>x.ty===t).length])},
+{id:'rep',name:'Reports',v:vRepo},
+{id:'com',name:'Messages',v:vCom},
+{id:'sup',name:'Support',one:'request',f:[['c','Client','c'],['t','Subject','t'],['ds','Details','x'],['pr','Priority','s',['Low','Medium','High']]],req:['t'],st:['Open','In progress','Resolved'],
+ line:(x,D,cn)=>[x.t,[x.pr+' priority',cn(x.c),'Opened '+fmt(isoD(new Date(tsOf(x)))),x.st==='Resolved'&&x.sd?'Resolved '+fmt(isoD(new Date(x.sd))):'',x.ds].filter(Boolean).join(' · ')],
+ sum:L=>['Open','In progress','Resolved'].map(t=>[t,L.filter(x=>x.st===t).length])},
+{id:'apr',name:'Approvals',one:'request',f:[['t','What needs approval','x'],['by','Requested by','t'],['a','Amount (₹, optional)','n']],req:['t'],st:['Pending','Approved','Rejected'],amt:x=>x.a||0,gate:D=>D.as!=='Staff',
+ line:x=>[x.t,'Requested by '+(x.by||'–')],
+ sum:L=>['Pending','Approved','Rejected'].map(t=>[t,L.filter(x=>x.st===t).length]),
+ pre:(m,D,save,redo)=>{
+  const nm=h('input',{placeholder:'Team member'}),rl=h('select',null,ROLES.map(r=>h('option',{value:r},r))),as=h('select',null,ROLES.map(r=>h('option',{value:r,selected:D.as===r},r)));
+  as.addEventListener('change',()=>{D.as=as.value;save();redo()});
+  const addR=()=>{if(!nm.value.trim())return;D.roles.push({id:uid(),n:nm.value.trim(),r:rl.value});save();redo()};
+  m.append(h('div',{class:'blk'},h('b',null,'Roles and access'),h('p',{class:'hint'},'Owners and managers can approve or reject. Staff can only send requests.'),
+   h('div',{class:'row'},fld('Viewing as',as),fld('Team member',nm),fld('Role',rl),h('button',{class:'btn s',type:'button',on:{click:addR}},'Add member')),
+   D.roles.map(r=>h('div',{class:'li'},h('div',{class:'tx'},h('b',null,r.n)),h('span',{class:'tg'},r.r),delBtn(()=>{D.roles=D.roles.filter(y=>y.id!==r.id);save();redo()}))),
+   h('p',{class:'hint'},'Roles are simulated on this device. Real access control needs login on a server.')))}},
+{id:'ai',name:'AI Assistant',v:vAi}
+];
+function vGen(M,m,D,save,redo){
+  if(M.pre)M.pre(m,D,save,redo);
+  const L=D[M.id],cn=id=>{const k=D.cli.find(y=>y.id===id);return k?k.n:''};
+  if(M.sum)m.append(h('div',{class:'sum'},M.sum(L,D).map(t=>h('div',null,h('b',null,String(t[1])),h('small',null,t[0])))));
+  const ins={},er=h('p',{class:'err',role:'alert'}),row=h('div',{class:'row'});
+  M.f.forEach(f=>{let e;
+    if(f[2]==='c')e=h('select',null,h('option',{value:''},'None'),D.cli.map(k=>h('option',{value:k.id},k.n)));
+    else if(f[2]==='s')e=h('select',null,f[3].map(o=>h('option',{value:o},o)));
+    else if(f[2]==='d')e=dIn();
+    else if(f[2]==='tm')e=h('input',{type:'time'});
+    else if(f[2]==='x')e=ta();
+    else e=h('input',{type:f[2]==='n'?'number':'text',min:0});
+    ins[f[0]]=e;row.append(fld(f[1],e))});
+  const add=()=>{const x={id:uid()};er.textContent='';
+    for(const f of M.f){let v=ins[f[0]].value;
+      if(f[2]==='d'){const raw=v.trim();v=raw?toISO(raw):'';if(raw&&!v){er.textContent='Enter dates as dd/mm/yyyy.';return}}
+      else if(f[2]==='n')v=+v||0;
+      else{v=v.trim();if(f[2]==='u'&&v&&!/^https:\/\//i.test(v)){er.textContent='Links must start with https://';return}}
+      x[f[0]]=v}
+    for(const k of M.req||[])if(!x[k]){er.textContent='Fill in: '+M.f.find(f=>f[0]===k)[1]+'.';return}
+    if(M.st)x.st=M.st[0];
+    L.unshift(x);save();redo()};
+  row.append(h('button',{class:'btn s',type:'button',on:{click:add}},'Add '+M.one));
+  m.append(row,er);
+  if(!L.length)m.append(empty('Nothing here yet. Add the first one above.'));
+  L.forEach(x=>{const ln=M.line(x,D,cn),r=h('div',{class:'li'},h('div',{class:'tx'},M.link&&/^https:\/\//i.test(x[M.link]||'')?h('a',{class:'lk',href:x[M.link],target:'_blank',rel:'noopener noreferrer'},ln[0]):h('b',null,ln[0]),h('span',null,ln[1])));
+    const a=M.amt&&M.amt(x);if(a)r.append(h('span',{class:'tg'},inr(a)));
+    if(M.st){const sl=h('select',{class:'stsel','aria-label':'Status'},M.st.map(o=>h('option',{value:o,selected:o===x.st},o)));
+      if(M.gate&&!M.gate(D))sl.disabled=true;
+      sl.addEventListener('change',()=>{x.st=sl.value;x.sd=Date.now();save();redo()});r.append(sl)}
+    if(M.extra)M.extra(x,D,save,redo).forEach(n=>r.append(n));
+    const w=M.wa&&M.wa(x,D,cn);if(w&&w[0])r.append(wbtn(w[2]||'Send',wal(w[0],w[1])));
+    r.append(delBtn(()=>{D[M.id]=D[M.id].filter(y=>y.id!==x.id);save();redo()}));m.append(r)});
+}
+let rp=7;
+const SVGNS='http://www.w3.org/2000/svg';
+function sg(t,a,...c){const e=document.createElementNS(SVGNS,t);for(const k in a||{})e.setAttribute(k,a[k]);c.flat().forEach(x=>{if(x!=null)e.append(x)});return e}
+const PAL=['#8b3dff','#e879f9','#6366f1','#a78bfa','#f0abfc'];
+const COLL=['tasks','rem','cli','pay','inv','apt','sal','stk','emp','doc','sup','apr'];
+function lineChart(vals,labels){
+  const W=560,H=210,L=34,B=28,T=12,R=10,iw=W-L-R,ih=H-T-B,top=Math.ceil(Math.max(4,...vals)/4)*4;
+  const X=i=>L+(vals.length>1?i*iw/(vals.length-1):iw/2),Y=v=>T+ih-(v/top)*ih;
+  const s=sg('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Activity over time'});
+  s.append(sg('defs',null,sg('linearGradient',{id:'ga1',x1:0,y1:0,x2:0,y2:1},sg('stop',{offset:0,'stop-color':'#8b3dff','stop-opacity':.55}),sg('stop',{offset:1,'stop-color':'#8b3dff','stop-opacity':0})),sg('linearGradient',{id:'ga2',x1:0,y1:0,x2:1,y2:0},sg('stop',{offset:0,'stop-color':'#8b3dff'}),sg('stop',{offset:1,'stop-color':'#e879f9'}))));
+  for(let i=0;i<=4;i++){const y=T+ih-i*ih/4;s.append(sg('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'rgba(190,150,255,.18)'}),sg('text',{x:L-6,y:y+4,'text-anchor':'end','font-size':10,fill:'#b9a8dd'},String(Math.round(top*i/4))))}
+  let d='M'+X(0)+' '+Y(vals[0]);for(let i=1;i<vals.length;i++){const cx=(X(i-1)+X(i))/2;d+=' C'+cx+' '+Y(vals[i-1])+' '+cx+' '+Y(vals[i])+' '+X(i)+' '+Y(vals[i])}
+  s.append(sg('path',{d:d+' L'+X(vals.length-1)+' '+(T+ih)+' L'+X(0)+' '+(T+ih)+' Z',fill:'url(#ga1)'}),sg('path',{d,fill:'none',stroke:'url(#ga2)','stroke-width':2.5,'stroke-linecap':'round'}));
+  const step=Math.ceil(vals.length/7);
+  vals.forEach((v,i)=>{if(v>0)s.append(sg('circle',{cx:X(i),cy:Y(v),r:3.5,fill:'#fff',stroke:'#8b3dff','stroke-width':2},sg('title',null,labels[i]+': '+v)));if(i%step===0)s.append(sg('text',{x:X(i),y:H-8,'text-anchor':'middle','font-size':10,fill:'#b9a8dd'},labels[i]))});
+  return s}
+function barChart(items){
+  const W=360,H=210,L=8,B=36,T=22,iw=W-2*L,ih=H-T-B,mx=Math.max(1,...items.map(x=>x[1])),bw=iw/items.length;
+  const s=sg('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Money overview'});
+  s.append(sg('defs',null,sg('linearGradient',{id:'gb',x1:0,y1:0,x2:0,y2:1},sg('stop',{offset:0,'stop-color':'#e879f9'}),sg('stop',{offset:1,'stop-color':'#8b3dff'}))),sg('line',{x1:L,x2:W-L,y1:T+ih,y2:T+ih,stroke:'rgba(190,150,255,.3)'}));
+  items.forEach((x,i)=>{const bh=x[1]/mx*ih,bx=L+i*bw+bw*.2,mid=bx+bw*.3,w=x[0].split(' ');
+    s.append(sg('rect',{x:bx,y:T+ih-bh,width:bw*.6,height:x[1]>0?Math.max(bh,2):0,rx:5,fill:'url(#gb)'},sg('title',null,x[0]+': '+inr(x[1]))),
+     sg('text',{x:mid,y:T+ih-bh-5,'text-anchor':'middle','font-size':10,fill:'#f4eeff'},inr(x[1])),
+     sg('text',{x:mid,y:H-18,'text-anchor':'middle','font-size':9.5,fill:'#b9a8dd'},w[0]),
+     sg('text',{x:mid,y:H-6,'text-anchor':'middle','font-size':9.5,fill:'#b9a8dd'},w.slice(1).join(' ')))});
+  return s}
+function donut(items,center){
+  const C=2*Math.PI*40,tot=sm(items,x=>x[1]),s=sg('svg',{viewBox:'0 0 120 120',class:'sm',role:'img','aria-label':center[1]});
+  s.append(sg('circle',{cx:60,cy:60,r:40,fill:'none',stroke:'rgba(190,150,255,.18)','stroke-width':16}));
+  let acc=0;
+  if(tot)items.forEach((x,i)=>{if(!x[1])return;const len=x[1]/tot*C;s.append(sg('circle',{cx:60,cy:60,r:40,fill:'none',stroke:PAL[i%PAL.length],'stroke-width':16,'stroke-dasharray':len+' '+(C-len),'stroke-dashoffset':-acc,transform:'rotate(-90 60 60)'},sg('title',null,x[0]+': '+x[1])));acc+=len});
+  s.append(sg('text',{x:60,y:62,'text-anchor':'middle','font-size':20,'font-weight':800,fill:'#f4eeff'},String(center[0])),sg('text',{x:60,y:76,'text-anchor':'middle','font-size':8,fill:'#b9a8dd'},center[1]));
+  return s}
+function gauge(p,id,sub){
+  const C=2*Math.PI*44,s=sg('svg',{viewBox:'0 0 120 120',class:'sm',role:'img','aria-label':Math.round(p*100)+'% '+sub});
+  s.append(sg('defs',null,sg('linearGradient',{id,x1:0,y1:0,x2:1,y2:1},sg('stop',{offset:0,'stop-color':'#8b3dff'}),sg('stop',{offset:1,'stop-color':'#e879f9'}))),sg('circle',{cx:60,cy:60,r:44,fill:'none',stroke:'rgba(190,150,255,.18)','stroke-width':10}));
+  if(p>0)s.append(sg('circle',{cx:60,cy:60,r:44,fill:'none',stroke:'url(#'+id+')','stroke-width':10,'stroke-linecap':'round','stroke-dasharray':(p*C)+' '+C,transform:'rotate(-90 60 60)'}));
+  s.append(sg('text',{x:60,y:66,'text-anchor':'middle','font-size':22,'font-weight':800,fill:'#f4eeff'},Math.round(p*100)+'%'));
+  return s}
+const legend=items=>h('div',{class:'lg'},items.map((x,i)=>h('span',null,h('i',{style:'background:'+PAL[i%PAL.length]}),x[0]+' '+x[1])));
+function repCharts(D,cl){
+  const now=Date.now(),hourly=rp===1,n=hourly?24:rp,vals=Array(n).fill(0),labels=[],all=[].concat(...COLL.map(k=>D[k]));
+  if(hourly){for(let i=0;i<n;i++){labels.push(pad(new Date(now-(n-1-i)*36e5).getHours())+':00')}all.forEach(x=>{const a=Math.floor((now-tsOf(x))/36e5);if(a>=0&&a<n)vals[n-1-a]++})}
+  else{const keys=[];for(let i=n-1;i>=0;i--){const t=new Date(now-i*DAY);keys.push(isoD(t));labels.push(pad(t.getDate())+'/'+pad(t.getMonth()+1))}all.forEach(x=>{const i=keys.indexOf(isoD(new Date(tsOf(x))));if(i>=0)vals[i]++})}
+  const total=sm(vals,x=>x),won=sm(D.sal.filter(x=>x.st==='Won'),x=>x.v);
+  const money=[['Invoices paid',sm(D.inv.filter(x=>x.st==='Paid'),invAmt)],['Invoices due',sm(D.inv.filter(x=>x.st!=='Paid'),invAmt)],['Payments in',sm(D.pay.filter(x=>x.x),x=>x.a)],['Payments due',sm(D.pay.filter(x=>!x.x),x=>x.a)],['Deals won',won]];
+  const stages=['Lead','Contacted','Proposal','Won','Lost'].map(t=>[t,D.sal.filter(x=>x.st===t).length]);
+  const tdone=D.tasks.filter(x=>x.x).length,payAll=sm(D.pay,x=>x.a);
+  const card=(t,body,extra,cls)=>h('div',{class:'cc '+(cls||'')},h('b',null,t),body,extra||null);
+  return h('div',{class:'charts'},
+    card('Activity over time · '+total+' new records',lineChart(vals,labels),total?null:h('p',{class:'hint'},'No activity in this period yet. Add records and the chart fills in.'),'wide'),
+    card('Money overview',barChart(money)),
+    card('Deals by stage',donut(stages,[sm(stages,x=>x[1]),'deals']),legend(stages)),
+    card('Tasks completed',gauge(D.tasks.length?tdone/D.tasks.length:0,'gg1','tasks'),h('p',{class:'hint',style:'text-align:center'},tdone+' of '+D.tasks.length+' tasks done')),
+    card('Payments collected',gauge(payAll?sm(D.pay.filter(x=>x.x),x=>x.a)/payAll:0,'gg2','collected'),h('p',{class:'hint',style:'text-align:center'},inr(sm(D.pay.filter(x=>x.x),x=>x.a))+' of '+inr(payAll)+' collected')));
+}
+function vRepo(m,D,save,redo,cl){
+  const cut=Date.now()-rp*DAY,fresh=a=>a.filter(x=>tsOf(x)>=cut).length;
+  const pr=h('select',null,[[1,'Today (last 24 hours)'],[7,'This week (last 7 days)'],[30,'This month (last 30 days)']].map(o=>h('option',{value:o[0],selected:o[0]===rp},o[1])));
+  pr.addEventListener('change',()=>{rp=+pr.value;redo()});
+  const nw=[['Tasks added',fresh(D.tasks)],[cl+' added',fresh(D.cli)],['Invoices created',fresh(D.inv)],['Deals added',fresh(D.sal)],['Appointments booked',fresh(D.apt)],['Support requests',fresh(D.sup)]];
+  const st=[['Open tasks',D.tasks.filter(x=>!x.x).length],['Payments to collect',inr(sm(D.pay.filter(x=>!x.x),x=>x.a))],['Overdue payments',D.pay.filter(x=>!x.x&&dd(x.d)<0).length],['Invoices outstanding',inr(sm(D.inv.filter(x=>x.st!=='Paid'),invAmt))],['Sales revenue (won)',inr(sm(D.sal.filter(x=>x.st==='Won'),x=>x.v))],['Low-stock products',D.stk.filter(x=>x.q<=x.mn).length],['Open support requests',D.sup.filter(x=>x.st!=='Resolved').length],['Pending approvals',D.apr.filter(x=>x.st==='Pending').length]];
+  const grid=a=>h('div',{class:'sum'},a.map(t=>h('div',null,h('b',null,String(t[1])),h('small',null,t[0]))));
+  const txt='Apex report ('+fd(new Date())+', last '+rp+(rp===1?' day':' days')+')\n\nNew in this period\n'+nw.map(t=>t[0]+': '+t[1]).join('\n')+'\n\nWhere things stand\n'+st.map(t=>t[0]+': '+t[1]).join('\n');
+  const cp=h('button',{class:'btn s',type:'button',on:{click:()=>{try{navigator.clipboard.writeText(txt).then(()=>{cp.textContent='Copied ✓'},()=>{cp.textContent='Copy not allowed here'})}catch(e){cp.textContent='Copy not allowed here'}}}},'Copy report');
+  m.append(fld('Period',pr),repCharts(D,cl),h('h3',{class:'h3'},'New in this period'),grid(nw),h('h3',{class:'h3'},'Where things stand'),grid(st),cp);
+}
+const TPL=[['Payment reminder','Hello {name}, a gentle reminder that your payment is pending. Please let us know once it is done. Thank you!'],['Appointment reminder','Hello {name}, this is a reminder about your upcoming appointment with us. Please reply to confirm.'],['Thank you','Hello {name}, thank you for choosing us. We would love to hear your feedback!'],['Offer','Hello {name}, we have a special offer for you this week. Reply to know more.'],['Custom message','Hello {name}, ']];
+let cmT=0,cmA='all',cmM=TPL[0][1];
+function vCom(m,D,save,redo,cl){
+  const tp=h('select',null,TPL.map((t,i)=>h('option',{value:i,selected:i===cmT},t[0]))),au=h('select',null,[['all','All '+cl.toLowerCase()],['due','Only those with unpaid payments']].map(o=>h('option',{value:o[0],selected:o[0]===cmA},o[1]))),ms=ta('',cmM),out=h('div');
+  const draw=()=>{out.textContent='';const L=cmA==='due'?D.cli.filter(k=>D.pay.some(p=>!p.x&&p.c===k.id)):D.cli;
+    if(!L.length)out.append(empty(cmA==='due'?'No '+cl.toLowerCase()+' with unpaid payments.':'Add '+cl.toLowerCase()+' first.'));
+    L.forEach(k=>{const msg=cmM.split('{name}').join(k.n);out.append(h('div',{class:'li'},h('div',{class:'tx'},h('b',null,k.n),h('span',null,[k.p,k.e].filter(Boolean).join(' · ')||'No phone or email')),k.p?wbtn('WhatsApp',wal(k.p,msg)):null,k.e?wbtn('Email','mailto:'+k.e+'?subject='+encodeURIComponent(TPL[cmT][0])+'&body='+encodeURIComponent(msg)):null))})};
+  tp.addEventListener('change',()=>{cmT=+tp.value;cmM=TPL[cmT][1];redo()});
+  au.addEventListener('change',()=>{cmA=au.value;redo()});
+  ms.addEventListener('input',()=>{cmM=ms.value;draw()});
+  m.append(h('p',{class:'hint'},'Pick a message, then send it to each person with one tap. Use {name} to add their name.'),h('div',{class:'row'},fld('Message type',tp),fld('Send to',au)),fld('Message',ms),h('div',{style:'height:8px'}),out);
+  draw();
+}
+let aiLog='';
+function vAi(m,D){
+  const fn=FIELDS.find(x=>x[0]===cur)[1],lim=a=>a.slice(0,10);
+  const ctx={field:fn,today:fd(new Date()),clients:D.cli.length,openTasks:lim(D.tasks.filter(x=>!x.x).map(x=>x.t)),overduePayments:lim(D.pay.filter(x=>!x.x&&dd(x.d)<0).map(x=>({client:x.n,amount:x.a,due:fmt(x.d)}))),unpaidInvoices:lim(D.inv.filter(x=>x.st!=='Paid').map(x=>({item:x.d,total:invAmt(x),status:x.st}))),upcomingAppointments:lim(D.apt.filter(x=>(x.st==='Booked'||x.st==='Rescheduled')&&dd(x.dt)>=0).map(x=>({title:x.t,date:fmt(x.dt)}))),openDeals:lim(D.sal.filter(x=>x.st!=='Won'&&x.st!=='Lost').map(x=>({deal:x.t,value:x.v,stage:x.st}))),lowStock:lim(D.stk.filter(x=>x.q<=x.mn).map(x=>x.p)),openSupport:lim(D.sup.filter(x=>x.st!=='Resolved').map(x=>x.t)),pendingApprovals:lim(D.apr.filter(x=>x.st==='Pending').map(x=>x.t))};
+  const ans=h('div',{class:'ans'},aiLog||'Ask a question below. The assistant reads a short summary of the data in this field.');
+  const q=ta('Ask about your business…');q.setAttribute('aria-label','Your question');
+  const ask=async t=>{t=t.trim();if(!t)return;ans.textContent='Thinking…';
+    try{const s=typeof claude!=='undefined'&&await claude.use('sample');
+      if(!s){aiLog=ans.textContent='The AI assistant works only when this page is opened while signed in to Claude.';return}
+      const r=await s('You are the AI business assistant inside Apex, helping a small business in the field of '+fn+'. Use only this data: '+JSON.stringify(ctx)+'\nGive short, practical advice in plain language. If the data does not contain the answer, say so. Do not invent numbers.\n\nQuestion: '+t,{onText:o=>{ans.textContent=o.text}});
+      aiLog=ans.textContent=r.text}
+    catch(e){ans.textContent=e&&e.code==='not_granted'?'Access was declined. Ask again and allow it to use the assistant.':e&&e.code==='rate_limited'?'Too many requests. Please wait a moment and try again.':'The assistant could not answer. Please try again.'}};
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(q.value)}});
+  const chip=t=>h('button',{class:'abtn',type:'button',on:{click:()=>ask(t)}},t);
+  m.append(h('p',{class:'hint'},'Ask for priorities, a summary or a draft message. Your data summary is sent to Claude to answer.'),h('div',{class:'chips'},chip('What should I do first today?'),chip('Summarise my business this week'),chip('Draft a message for overdue payments')),h('div',{class:'row'},fld('Your question',q),h('button',{class:'btn s',type:'button',on:{click:()=>ask(q.value)}},'Ask')),ans);
+}
+function drawPage(f){
+  if(cur!==f[0]){cur=f[0];tab='tasks'}
+  const D=loadD(f[0]),cl=CL[f[0]],save=()=>{sv(dk(f[0]),D)};
+  const p=$('#page');p.textContent='';
+  if(!active()){p.append(mk('‹ All fields','',()=>{location.hash=''}),h('h1',{class:'ph'},f[1]),h('p',{class:'lead'},f[2]),lockCard());return}
+  const tabs=MODS.map(x=>[x.id,x.name||cl,x.v||((a,b,c,d)=>vGen(x,a,b,c,d))]);
+  const bar=h('div',{class:'tabs',role:'tablist'}),panel=h('div',{class:'panel'});
+  const show=()=>{bar.textContent='';panel.textContent='';
+    tabs.forEach(t=>bar.append(h('button',{class:'tab',type:'button',role:'tab','aria-selected':String(tab===t[0]),on:{click:()=>{tab=t[0];show()}}},t[1])));
+    tabs.find(t=>t[0]===tab)[2](panel,D,save,show,cl)};
+  p.append(mk('‹ All fields','',()=>{location.hash=''}),h('h1',{class:'ph'},f[1]),h('p',{class:'lead'},f[2]),bar,panel);
+  show();
+}
+const DAY=864e5,PAY_LINK='';
+const CODES=["928f88e94d8e95e40c379bdeaa257dc8f4b994c9deb64784bdf32b43fed6f222", "de6ce64969f18537fe7c08909dd0af95be143ac0f05f04e68607283459a37f77", "440fbc4a4432aad51b6d2bd8b1e0235560113444f81ae0917443955258b8b523", "1223bfc8277884ee8e433a0ea1b9b3367e1226f5ee063b08015315b20866a692", "e1e65bd7bec3b9fcbd0e7eafbafad99da27f0f12802ab5c794e74c8b8d4d1dad", "ebc55b7ed162860acf1f2fd8404309fab6b3235873ae07577f7719f041d264e8", "a9bde848318ff8fff51301a185a37429a94ee6ffa18cdf87ab6319f00297161f", "ca8f045a6701329950bfdcbe7e320c37928396c3257888ec34abaf5e28bab77f", "16e7b779cb2d02665a98413b85de23117f90c84dc213b6c5d4071da6697010bb", "a12d46566623078f6fe1690935d8b13f676faf3d7afcf08efcc16ce41c39ece6"];
+let pending=null;
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const getSub=()=>{if(!me)return null;const u=(ld(UK)||{})[me];return u&&u.sub||null};
+const active=()=>{const s=getSub();return !!s&&Date.now()<s.end};
+function left(s){const ms=s.end-Date.now(),d=Math.floor(ms/DAY),hr=Math.floor(ms%DAY/36e5);return d>0?d+(d===1?' day ':' days ')+hr+' h':hr>0?hr+' h '+Math.floor(ms%36e5/6e4)+' min':Math.max(1,Math.floor(ms/6e4))+' min'}
+function startFree(){const U=ld(UK)||{},u=U[me];if(!u||u.trial)return false;u.trial=1;u.sub={plan:'free',start:Date.now(),end:Date.now()+2*DAY};return sv(UK,U)}
+async function redeem(c){const t=c.trim().toUpperCase();if(!t)return 'Enter your activation code.';
+  try{const hx=await sha(t);if(!CODES.includes(hx))return 'That code is not valid. Check it and try again.';
+    const used=ld('automax.used')||[];if(used.includes(hx))return 'This code has already been used on this device.';
+    const U=ld(UK)||{},u=U[me];if(!u)return 'Log in first.';
+    const base=u.sub&&u.sub.plan==='premium'&&u.sub.end>Date.now()?u.sub.end:Date.now();
+    u.sub={plan:'premium',start:Date.now(),end:base+30*DAY};sv(UK,U);sv('automax.used',[...used,hx]);return ''}
+  catch(e){return 'Something went wrong. Please try again.'}}
+function onFree(){if(!me){pending='free';openAuth('signup');return}startFree();drawAuth();route()}
+function afterAuth(){const w=pending;pending=null;if(w==='free'){startFree();drawAuth();route()}else if(w==='premium')openPremium()}
+function badge(){const s=getSub();if(!s)return h('span',{class:'bdg'},'No plan');
+  return active()?h('span',{class:'bdg on'},(s.plan==='premium'?'Premium':'Free trial')+' · '+left(s)+' left'):h('span',{class:'bdg off'},'Plan expired')}
+function plansEl(){
+  const s=getSub(),on=active(),u=me&&(ld(UK)||{})[me];
+  const dis=t=>h('button',{class:'btn s',type:'button',disabled:true},t);
+  const fb=on&&s.plan==='free'?dis('Trial active · '+left(s)+' left'):(u&&u.trial)?dis('Free trial used'):h('button',{class:'btn s',type:'button',on:{click:onFree}},'Start free trial');
+  const pb=h('button',{class:'btn s',type:'button',on:{click:openPremium}},on&&s.plan==='premium'?'Add 30 more days':'Get Premium');
+  const card=(cls,name,price,per,line,items,btn)=>h('div',{class:'plan '+cls},h('b',{class:'pn'},name),h('div',{class:'price'},price,h('small',null,per)),h('p',{class:'pl'},line),h('ul',null,items.map(x=>h('li',null,x))),btn);
+  return h('div',{class:'plans'},
+    card('','Free trial','₹0',' for 2 days','Try everything before you pay.',['All 10 field pages','Tasks, reminders, clients and payments','Access ends 2 days after you start','One free trial per account'],fb),
+    card('feat','Premium','₹3,999',' per month','30 days of access from the day you activate.',['Everything in the free trial','30 days of access per purchase','Renew to add another 30 days','Access ends when the 30 days are over'],pb));
+}
+function drawPlans(){const c=$('#plans');if(!c)return;c.textContent='';c.append(plansEl())}
+function lockCard(){const s=getSub();let t;
+  if(!me)t='Create an account and start your 2-day free trial to use the tools in this field.';
+  else if(!s)t='Start your 2-day free trial to use the tools in this field.';
+  else t='Your '+(s.plan==='premium'?'Premium plan':'free trial')+' ended on '+fd(new Date(s.end))+'. Choose a plan to continue. Your saved data is kept.';
+  return h('div',{class:'lock'},h('b',null,'Plan needed'),h('p',null,t),plansEl())}
+function openPremium(){
+  if(!me){pending='premium';openAuth('signup');return}
+  if($('#ov').hidden)lastFocus=document.activeElement;
+  const box=$('#mbox');box.textContent='';
+  const code=h('input',{id:'a-code',placeholder:'AMX-XXXX-XXXX',autocomplete:'off'}),msg=h('p',{class:'err',role:'alert'});
+  const req=h('a',{class:'btn',target:'_blank',rel:'noopener noreferrer',href:PAY_LINK||('mailto:attrid2012@gmail.com?subject='+encodeURIComponent('Apex Premium request')+'&body='+encodeURIComponent('Please activate Apex Premium (₹3,999 per month) for this account: '+me))},PAY_LINK?'Pay ₹3,999':'Request Premium by email');
+  const go=h('button',{class:'btn',type:'button',on:{click:async()=>{msg.textContent='';const r=await redeem(code.value);if(r){msg.textContent=r;return}closeAuth();drawAuth();route()}}},'Activate');
+  box.append(h('button',{class:'x',type:'button','aria-label':'Close',on:{click:closeAuth}},'×'),
+    h('h2',{style:'margin-top:0'},'Get Premium · ₹3,999 per month'),
+    h('ol',{class:'mst'},h('li',null,PAY_LINK?'Pay ₹3,999 with the button below.':'Send a Premium request by email and pay ₹3,999 as we reply.'),h('li',null,'After payment we send you an activation code.'),h('li',null,'Enter the code to get 30 days of access.')),
+    req,h('div',{style:'height:14px'}),fld('Activation code',code),msg,go,
+    h('p',{class:'mnote'},'Your plan is saved on this device only.'));
+  $('#ov').hidden=false;
+}
+let was=active();
+setInterval(()=>{const a=active();drawAuth();if(a!==was){was=a;route()}},30000);
+function route(){
+  const f=FIELDS.find(x=>x[0]===decodeURIComponent(location.hash.slice(1)));
+  $('#home').hidden=!!f;$('#page').hidden=!f;
+  if(f)drawPage(f);
+  window.scrollTo(0,0);
+}
+drawHome();
+window.addEventListener('hashchange',route);
+route();
+(function(){const n=$('#fb-n'),m=$('#fb-m'),a=$('#fb-send'),e=$('#fb-e');
+  const up=()=>{a.href='mailto:attrid2012@gmail.com?subject='+encodeURIComponent('Apex feedback')+'&body='+encodeURIComponent((n.value.trim()?'From: '+n.value.trim()+'\n\n':'')+m.value)};
+  n.addEventListener('input',up);m.addEventListener('input',()=>{up();e.textContent=''});
+  a.addEventListener('click',ev=>{if(!m.value.trim()){ev.preventDefault();e.textContent='Write your suggestion first.'}});up()})();
+$('#ov').addEventListener('click',e=>{if(e.target===$('#ov'))closeAuth()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeAuth()});
+(function(){let s=null;try{s=localStorage.getItem(SK)}catch(e){}const U=ld(UK)||{};if(s&&U[s])me=s})();
+drawAuth();
+</script>
+</body>
+</html>
